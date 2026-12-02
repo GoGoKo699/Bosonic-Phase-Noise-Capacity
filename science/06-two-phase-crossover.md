@@ -53,7 +53,7 @@ Z=\int_0^\infty \exp[-\lambda x+u\cdot v_c(x)]\,dx,
 \qquad \lambda>0,
 ```
 
-define $`a(w)=\operatorname{atanh}(|w|)w/|w|`$ with $`a(0)=0`$. Let $`J(f)`$ denote the objective. If $`g`$ has mean one, then
+define $`a(w)=\mathrm{atanh}(|w|)w/|w|`$ with $`a(0)=0`$. Let $`J(f)`$ denote the objective. If $`g`$ has mean one, then
 
 ```math
 0\le G(c)-J(g)\le (1+|w_g|)\,|a(w_g)-u|.
@@ -95,7 +95,7 @@ The exponential trial has $`|z_r|=(1+c^2)^{-1/2}`$. Its environment entropy give
 1-|z_{f_c}|^2=\mathbb E[1-\cos(c(X-Y))].
 ```
 
-Restrict the nonnegative integrand to a bounded square. Dividing it by $`c^2`$ gives uniform convergence there to $`(X-Y)^2/2`$. Pass to the exponential law on each square and then enlarge the squares without bound. This gives a lower limit of at least $`\operatorname{Var}_r(X)=1`$. The smaller environment eigenvalue therefore has lower limit at least $`1/4`$ after division by $`c^2`$. The binary entropy asymptotics give the converse.
+Restrict the nonnegative integrand to a bounded square. Dividing it by $`c^2`$ gives uniform convergence there to $`(X-Y)^2/2`$. Pass to the exponential law on each square and then enlarge the squares without bound. This gives a lower limit of at least $`\mathrm{Var}_r(X)=1`$. The smaller environment eigenvalue therefore has lower limit at least $`1/4`$ after division by $`c^2`$. The binary entropy asymptotics give the converse.
 
 ### Large separation
 
