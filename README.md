@@ -39,6 +39,10 @@ Q_{\mu_K*G_s}(E)
 
 The error is uniform in energy, bath size and broadening width over that range. A finite bath eventually becomes fully resolved; continuous background broadening eventually sets a capacity ceiling. The [physical analysis](science/04-bath-and-smoothing.md) gives the precise ranges, proof and interpretation.
 
+## Two phases near the energy resolution
+
+If two equally likely phase shifts differ by $`c/E`$ radians, the [exact crossover](science/06-two-phase-crossover.md) gives $`Q(E)=\log_2 E+G(c)/\log 2+o(1)`$, with a uniform error on bounded $`c`$ intervals. The capacity offset comes from optimizing the distribution of scaled photon number. A thermal distribution is strictly suboptimal at every fixed $`c\gt0`$. At $`c=1`$ the optimized offset is about $`0.89509`$ qubits per use, compared with $`0.84182`$ for thermal input.
+
 ## Read the science
 
 Start with the [scientific route](science/README.md), or go directly to the relevant part.
@@ -50,6 +54,7 @@ Start with the [scientific route](science/README.md), or go directly to the rele
 | Why can no photon-number distribution beat the law by an unbounded amount? | [Capacity theorem and full-tail converse](science/03-capacity.md) |
 | What changes for finite baths and added smooth noise? | [Bath and smoothing crossovers](science/04-bath-and-smoothing.md) |
 | What does the result establish, and what lies outside its scope? | [Physical and information-theoretic interpretation](science/05-interpretation.md) |
+| What is the sharp rate when two phases approach on the inverse-energy scale? | [Two-phase crossover](science/06-two-phase-crossover.md) |
 | Which ingredients and nearby conclusions were already known? | [Related work](references/related-work.md) and [bibliography](references/sources.bib) |
 
 The two decisive steps are an input-uniform entropy comparison with a finite cyclic phase channel and a decomposition into photon-number shells that controls all mean-energy tails. The proof does not impose a hard cutoff on the allowed code.

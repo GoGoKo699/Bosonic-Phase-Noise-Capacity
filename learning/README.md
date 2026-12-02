@@ -10,6 +10,8 @@ The route uses **Mark M. Wilde, *Quantum Information Theory*, second edition (20
 
 [Two phases, two encodings](two-phase-example.md) follows an oscillator that receives either no rotation or a half-turn. An encoding in neighboring number states loses its coherence; an encoding using two even number states preserves it. The same example gives an exact four-level coherent-information calculation and makes the photon cost explicit. It provides a concrete entry to milestones M01–M09 and the cutoff comparison in M15–M18.
 
+The [nearby-phase crossover](../science/06-two-phase-crossover.md) asks what changes when the phase shift itself shrinks with the photon budget. After M21, compare binning a continuous photon-scale input with spreading each discrete weight over one bin. This gives two sides of the capacity estimate using the same mean constraint.
+
 ## Follow the project map
 
 The [30-milestone map](milestones.md) has two phases. **M01–M14** connect the carrier, phase law, subsystem states, entropy, coding and energy into the complete capacity optimization. **M15–M30** connect the rounding mechanism, cyclic comparison and photon-shell converse to the theorem, physical examples, numerical evidence and final interpretation. The allocation follows the scientific argument and is common to every reader.

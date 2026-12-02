@@ -389,6 +389,8 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 
 **Understanding target.** Integrate the channel and resource assumptions, the finite-resolution entropy deficit, the optimized converse, the simple near-optimal input spectrum, and the finite-bath/smoothing regimes. Explain why the theorem covers arbitrary Borel phase laws while remaining a statement about independent, known-law, pure-dephasing communication. Preserve the boundaries concerning bath reuse, photon loss, singular-law assistance, strong converses, finite-block errors, and encoder complexity.
 
+For the two-phase extension, explain why spreading the photon distribution into a density is valid even when it has no hard cutoff, and why maximizing the input entropy need not maximize coherent information. See the [exact crossover](../science/06-two-phase-crossover.md).
+
 **Dependencies and story role.** Integrates M14 and M21–M29. It closes the narrative with the full scientific claim, its meaning, and the assumptions under which its consequences follow.
 
 **Conceptual connection.** The classical phase information resolved at the photon scale and the quantum information recoverable over many channel uses are linked by one optimized, bounded-error law.

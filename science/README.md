@@ -10,6 +10,8 @@ The central question is how the mean photon number controls quantum communicatio
 4. [Finite baths and smooth noise](04-bath-and-smoothing.md) proves the Gaussian quantization identity and the geometric spin-bath law. Together they show how bath size and background broadening determine the useful resolution range.
 5. [Interpretation and boundaries](05-interpretation.md) explains the operational consequence, the exact role of the known ingredients, and the differences between this theorem and a claim about code complexity or a noisy memory channel.
 
+6. [Two nearby phases](06-two-phase-crossover.md) resolves the exact capacity offset when two equally likely rotations separate on the inverse-energy scale. It gives a whole-tail reduction and quantifies the gain from optimizing the photon weights.
+
 The [related-work account](../references/related-work.md) records the closest primary comparisons. The [verification route](../verification/README.md) separates numerical convention checks from the general proof.
 
 ## The proof dependencies

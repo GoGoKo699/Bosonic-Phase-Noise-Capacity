@@ -106,3 +106,7 @@ The plotting command reads the committed reference data and writes [flat-input-r
 | [environment.json](environment.json) | Versions observed when the calculation was prepared |
 
 **[A]** K. M. R. Audenaert, *A sharp continuity estimate for the von Neumann entropy*, Journal of Physics A: Mathematical and Theoretical **40**, 8127–8136 (2007). [Primary manuscript, arXiv:quant-ph/0610146](https://arxiv.org/abs/quant-ph/0610146). The finite-dimensional entropy continuity inequality is used only to certify the infinite-product truncation in this numerical illustration.
+
+## Two-phase crossover
+
+Run `python3 verification/check_two_phase.py` for the focused check, or use the full suite above. The program solves the mean constraint and the two trigonometric stationarity equations for the continuum input, using the exact geometric tail factors. It reports the optimized and thermal offsets in bits and evaluates the analytical residual bound with floating-point moments. Agreement of two quadrature orders checks numerical stability and is not interval arithmetic. The general optimality and tail estimates are proved in the [two-phase account](../science/06-two-phase-crossover.md).
