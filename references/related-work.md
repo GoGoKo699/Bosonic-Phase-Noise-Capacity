@@ -59,6 +59,10 @@ is an inherited coding-theorem application. The validity of this reduction for a
 
 [Arqand and Smith](https://arxiv.org/abs/2610.13854), version 1, define their phase channel using a probability density in Definition 2.8 (`ArqandSmith2026`). Theorems 3.3 and 3.5 identify four finite-energy assisted and unassisted capacities with the same Fock-diagonal coherent-information optimization. Their constraint allows adaptive inputs with unconditional energy averaged across uses. Section 4 leaves the optimizing or near-optimal photon distributions as a further problem. This work therefore supplies the closest finite-energy characterization, not the histogram evaluation above. The present core theorem concerns ordinary unassisted quantum capacity; it does not claim a new assistance equality for singular measures.
 
+### Critical separation for two phase atoms
+
+The [nearby-phase theorem](../science/06-two-phase-crossover.md) uses the inherited single-letter reduction and evaluates a different regime. The law is atomic, the two rotations approach one another with the inverse mean-photon budget, and the exact additive offset is resolved. Arqand and Smith's density-based capacity characterization leaves photon-distribution optimization open in Section 4. Lami and Wilde's fixed-density, unconstrained limit does not address this joint scaling. [Discrete Phase Noise and Photon Loss](https://github.com/GoGoKo699/Discrete-Phase-Loss-Capacity/blob/783cc8521c060faa1412d52263e86077503d27b8/science/phase-jitter.md) studies a growing cyclic alphabet and residual phase tags with photon loss. Here there are two rotations and no loss. The contribution is the quantitative continuum reduction, a stationarity certificate, and the optimized small- and large-separation coefficients.
+
 ## Entropy and Toeplitz results: what transfers and what remains
 
 ### The product-Hamiltonian entropy-rate bound is established

@@ -13,6 +13,7 @@ import platform
 import numpy as np
 import scipy
 
+from check_two_phase import check_two_phase
 from phase_noise import (
     EIGENVALUE_CUTOFF,
     INFINITE_PRODUCT_SPINS,
@@ -129,7 +130,8 @@ def main():
     print(f"Entropy eigenvalue cutoff: {EIGENVALUE_CUTOFF:.1e}")
     print(f"Identity endpoint rate error: {endpoints['identity_rate_error_bits']:.12g} bits")
     print(f"Uniform cyclic endpoint rate error: {endpoints['uniform_cyclic_rate_error_bits']:.12g} bits")
-    print("Scope: flat-input achievable rates; no numerical optimization of capacity.")
+    print("Histogram suite scope: flat-input achievable rates.")
+    check_two_phase()
     print("The analytic tail bound excludes floating-point error; diagnostics are not interval certification.")
 
 

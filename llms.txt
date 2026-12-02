@@ -5,7 +5,7 @@ This repository studies ordinary quantum communication through independent uses 
 ## Reader routes
 
 - Start: README.md gives the question, main bound, consequences and reproduction route.
-- Complete scientific narrative: science/README.md, followed by science/01-model.md through science/05-interpretation.md.
+- Complete scientific narrative: science/README.md, followed by science/01-model.md through science/06-two-phase-crossover.md.
 - Learning entry: learning/README.md connects the worked example, selected source and milestone map.
 - Concrete physical and entropy example: learning/two-phase-example.md.
 - One educational anchor and its exact bridge: learning/anchor.md, using Wilde, Quantum Information Theory, 2nd edition (2017).
@@ -15,6 +15,7 @@ This repository studies ordinary quantum communication through independent uses 
 - Main theorem, photon-number tails and information dimension: science/03-capacity.md.
 - Gaussian broadening, finite geometric spin baths and order of limits: science/04-bath-and-smoothing.md.
 - Operational interpretation and limits: science/05-interpretation.md.
+- Sharp two-phase capacity offset and optimized photon weights: science/06-two-phase-crossover.md.
 - Attribution and closest theorem comparisons: references/related-work.md and references/sources.bib.
 - Reproducible numerical evidence and its limits: verification/README.md.
 
