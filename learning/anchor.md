@@ -48,6 +48,23 @@ These sections connect an entropy expression to an operational task: transmittin
 
 For supporting detail within the same anchor, **§9.1, Trace Distance** (p. 230), and **§9.2, Fidelity** (p. 243), explain error measures; **§15.1, The Typical Subspace** (p. 444), explains a coding mechanism. **§11.10, Continuity of Quantum Entropy** (p. 339), is relevant to finite-dimensional numerical error estimates. The dimension-independent phase-rounding estimate instead uses the product-interaction argument below.
 
+### From fidelity to rate
+
+Wilde §§4.4–4.5 and 5.2 describe channels and isometries. Sections 9.2 and 24.1 connect the state comparison to entanglement transmission. In the [one-, two- and many-use example](../science/07-two-uses.md) the target is pure, so its overlap with the recovered state is the probability of passing a projection onto that target. If a fidelity convention uses the square root of this probability, square it before comparing with the threshold $`3/4`$.
+
+Suppose the first oscillator dephases on one trial and the second on another. We can compute the score conditioned on each event and average. The receiver sees no record of the event, so each conditional score must use the same decoder. A decoder chosen after learning the event would have extra information. The [announced-branch example](../science/07-two-uses.md#what-an-announced-branch-would-change) shows why that information helps. The quantitative bound for a common decoder comes from the companion memory theorem linked in the [two-use analysis](../science/07-two-uses.md#two-uses-and-one-recovery).
+
+To connect this to §§13.5 and 24.3–24.5, fix the cutoff at eight levels. If one two-use code sends a four-dimensional register, its total is $`\log_2 4=2`$ qubits. Its rate is one qubit per use. Applying this code independently to $`r`$ registers multiplies the reference overlaps, giving $`F_e^r`$. For the explicit code, $`F_e\approx0.750854`$, so the block overlap already falls to about $`0.564`$ after two repetitions. Capacity asks for codes whose overlap tends to one as block length grows.
+
+For the same noise, uniform rotation on the circle has precisely the same effect on eight levels as choosing any of eight equally spaced rotations uniformly, starting at zero. Mixing this with an extra half probability of no rotation gives one weight $`9/16`$ and seven weights $`1/16`$. Applying [cyclic dephasing capacity](../science/07-two-uses.md#many-uses-at-a-fixed-cutoff) gives
+
+```math
+Q_8=3-H(q)=\frac9{16}\log_2 9-1
+\approx0.78308.
+```
+
+This rate is in qubits per use with vanishing error. It can lie below the example's fixed-error rate because the two criteria differ. The calculation uses a hard cutoff. The [shell argument](#dyadic-shells-under-a-mean-constraint) explains the extra work needed for a mean budget.
+
 ## Notation and assumptions
 
 All logarithms in the project are base two. Classical entropy and relative entropy are in bits; the resulting quantum communication rate is in qubits per channel use.
@@ -59,7 +76,7 @@ All logarithms in the project are base two. Classical entropy and relative entro
 | Channel and generator | The channel $`\mathcal N_\mu`$ and the photon-number operator $`N`$ are different objects. The latter generates phase rotations. |
 | Coherent information | The quantity for a fixed input is written $`I_c`$. In Wilde §13.5, the optimized channel quantity is denoted $`Q(\mathcal N)`$; the operational capacity can require regularization. Here $`Q_\mu(E)`$ always denotes the operational capacity with a mean-photon constraint. |
 | Uniform distributions | The same numerical vector can represent uniform probabilities on phase bins or on Fock levels. The surrounding system determines which meaning applies. The capacity lower bound uses a uniform Fock input. |
-| Photon resource | $`E`$ bounds a mean photon number. A cutoff dimension $`d`$ restricts support to $`d`$ number states and is a different constraint. |
+| Photon resource | $`E`$ bounds a mean photon number. A cutoff dimension $`d`$ restricts support to $`d`$ number states and is a different constraint. The [short-block comparison](../science/07-two-uses.md) follows the memory theorem’s notation, with $`N`$ levels per mode and logical dimension $`d`$. |
 
 For a channel input with purification on a reference system R, the state and channel forms of coherent information agree:
 

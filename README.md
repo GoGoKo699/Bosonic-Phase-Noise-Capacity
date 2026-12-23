@@ -39,6 +39,18 @@ Q_{\mu_K*G_s}(E)
 
 The error is uniform in energy, bath size and broadening width over that range. A finite bath eventually becomes fully resolved; continuous background broadening eventually sets a capacity ceiling. The [physical analysis](science/04-bath-and-smoothing.md) gives the precise ranges, proof and interpretation.
 
+## What if there are only two uses?
+
+Give each oscillator $`N`$ number levels and independently apply the identity or complete number dephasing with equal probabilities. The receiver learns neither outcome. At entanglement fidelity $`3/4`$, one use holds at most a qubit. The sister project [Bosonic Phase Memory](https://github.com/GoGoKo699/Bosonic-Phase-Memory) proves that two uses together hold a register of dimension $`d_N=\sqrt{2N}+O(1)`$.
+
+The [one, two and many-use comparison](science/07-two-uses.md) evaluates the exact hard-cutoff capacity $`Q_N`$ of this same channel. The two-use payload obeys
+
+```math
+\log_2 d_N=Q_N+\frac32+O(N^{-1/2}).
+```
+
+The left side counts both uses. Dividing by two gives a per-use figure asymptotic to half the ordinary capacity. This comparison keeps the cutoff fixed across the three tasks. The mean-energy theorem above allows arbitrarily high number levels.
+
 ## Two phases near the energy resolution
 
 If two equally likely phase shifts differ by $`c/E`$ radians, the [exact crossover](science/06-two-phase-crossover.md) gives $`Q(E)=\log_2 E+G(c)/\log 2+o(1)`$, with a uniform error on bounded $`c`$ intervals. The capacity offset comes from optimizing the distribution of scaled photon number. A thermal distribution is strictly suboptimal at every fixed $`c\gt0`$. At $`c=1`$ the optimized offset is about $`0.89509`$ qubits per use, compared with $`0.84182`$ for thermal input.
@@ -81,7 +93,7 @@ Each point uses a uniform input on $`d`$ photon-number levels, with mean energy 
 
 The energy-constrained coding theorem, cyclic dephasing capacity, product-Hamiltonian entangling-rate bound, spectral-dimension entropy mechanism and geometric spin-bath construction are established ingredients. The [source comparison](references/related-work.md) identifies them and explains the additional optimized finite-energy conclusion. The comparison includes the October 2026 finite-energy bosonic-dephasing characterization, which leaves an optimization over photon distributions.
 
-The result concerns independent uses of a known pure-dephasing channel, without access to the realized phase or two-way classical assistance. The mean photon budget is unconditional and averaged across uses. Fresh or independently reset baths are needed for the independent-use spin model. Photon loss, one shared static bath, unknown noise parameters, finite-blocklength performance and efficient encoder implementation are separate questions. No strong-converse statement is made.
+The result concerns independent uses of a known pure-dephasing channel, without access to the realized phase or two-way classical assistance. The mean photon budget is unconditional and averaged across uses. Fresh or independently reset baths are needed for the independent-use spin model. Photon loss, one shared static bath, unknown noise parameters and efficient encoder implementation remain separate questions. The two-use result assumes the particular fair dephasing law and a hard cutoff. No strong-converse statement is made.
 
 ## Purpose and contact
 

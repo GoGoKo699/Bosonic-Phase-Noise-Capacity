@@ -92,3 +92,9 @@ Here the four-level achievable rate equals the histogram deficit exactly. For a 
 This two-point law has $`H_m(\mu)=1`$ for every integer $`m\ge2`$. The [general theorem](../science/03-capacity.md#main-theorem) consequently gives logarithmic high-energy capacity growth with a fixed entropy deficit, up to its universal additive error. A law with structure on ever finer scales can keep adding histogram entropy as energy increases. The [bath and smoothing analysis](../science/04-bath-and-smoothing.md) explains how a finite bath and continuous background broadening change that process.
 
 The example supports M01–M09: carrier, random phase, composite states, complementary output and coherent information. M15–M21 explain why the histogram comparison extends beyond a solvable example to an optimized bound for every admissible input.
+
+## 5. Change the noisy branch
+
+Replace the half-turn by a phase drawn uniformly from the entire circle. On levels zero and two, the half-turn always preserved the coherence. The uniform rotation averages it to zero. Including the unchanged branch with probability one half now halves that coherence. Even parity alone no longer protects the qubit.
+
+This modified law leads to the [one-, two- and many-use comparison](../science/07-two-uses.md). That example fixes the available levels and varies the block length and required fidelity. The [nearby-phase crossover](../science/06-two-phase-crossover.md) instead keeps two discrete phases and studies how well a mean photon budget can resolve a shrinking separation.
