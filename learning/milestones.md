@@ -1,8 +1,8 @@
 # Thirty milestones for the capacity argument
 
-This map follows the scientific question: how does the mean photon number determine quantum communication through an oscillator with an arbitrary phase-noise law? Its targets connect the mathematical objects, the optimized capacity theorem, and the finite-bath and smoothing consequences into one account.
+This map follows the scientific question: how does the mean photon number determine quantum communication through an oscillator with an arbitrary phase-noise law? The map connects the optimized capacity theorem to finite baths, smooth phase broadening and two nearby rotations. One exactly solvable noise law also shows how changing the allowed error and the block length changes the communication task.
 
-The allocation is **14 milestones in background/preliminaries** and **16 in narrative/innovation**. The background phase must connect quantum states and channels, classical and quantum entropy, communication rates, and an infinite-dimensional energy budget. It ends with the complete optimization problem. The narrative phase has slightly more space because the input-uniform phase comparison and the mean-energy converse are separate steps, and their physical meaning requires the bath and smoothing results. Within each phase the order runs from individual objects and mechanisms to an integrated conclusion.
+The allocation is **14 milestones in background/preliminaries** and **16 in narrative/innovation**. The background phase must connect quantum states and channels, classical and quantum entropy, communication rates, and an infinite-dimensional energy budget. It ends with the complete optimization problem. The narrative phase has slightly more space because the input-uniform phase comparison and the mean-energy converse are separate steps. Their physical interpretation draws on the bath and smoothing results. M18 also uses the exact cyclic calculation to compare short and long blocks before M19–M21 return to the mean constraint. Within each phase the order runs from individual objects and mechanisms to an integrated conclusion.
 
 The sole educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second edition (2017)**. The [anchor and source bridge](anchor.md) identifies the verified edition and explains how its notation connects to this project. Textbook section numbers below refer to that edition. Primary research papers are cited for their proof ingredients and attribution; they do not add educational anchors. The project pages supply the oscillator specialization, energy-constraint checks, and derivations beyond the textbook.
 
@@ -98,13 +98,13 @@ Each milestone has a central question, an understanding target, its earlier depe
 
 **Central question.** How does an entropy difference become an achievable rate of quantum communication?
 
-**Understanding target.** Relate coherent information to conditional quantum entropy and to entanglement transmission. Distinguish the coherent information of one specified input, optimization over inputs, and the operational capacity obtained from long blocks with vanishing error. Recognize that an achievable input rate alone does not establish an optimized converse.
+**Understanding target.** Relate coherent information to conditional quantum entropy and to entanglement transmission. Distinguish the coherent information of one specified input, optimization over inputs, and the operational capacity obtained from long blocks with vanishing error. Recognize that an achievable input rate alone does not establish an optimized converse. For a register of dimension $`d`$ transmitted in $`b`$ uses, interpret $`(\log_2d)/b`$ as a rate. Identify the difference between accepting overlap $`3/4`$ once and requiring the overlap to approach one along a sequence of codes.
 
 **Dependencies and story role.** Uses M04–M07. It connects the entropy expressions to the communication task rather than treating them only as properties of states.
 
 **Conceptual connection.** Direct coding results and converse bounds answer complementary questions about the same operational rate.
 
-**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §§11.4–11.5, §13.5, and §§24.1, 24.3–24.5; [model](../science/01-model.md), the capacity definition around (1.4) and equations (1.7)–(1.8).
+**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §§11.4–11.5, §13.5, and §§24.1, 24.3–24.5; [model](../science/01-model.md), the capacity definition around (1.4) and equations (1.7)–(1.8). See also the [entanglement fidelity convention](../science/07-two-uses.md#the-same-physical-channel).
 
 ### M09 — Degradability and number-diagonal optimization
 
@@ -134,13 +134,13 @@ Each milestone has a central question, an understanding target, its earlier depe
 
 **Central question.** When does averaging an input over channel symmetries preserve or improve coherent information?
 
-**Understanding target.** Connect covariance, unitary invariance of entropy, and concavity of coherent information. Explain how a finite Weyl average sends an input to the maximally mixed state, and why symmetry plus concavity can certify that input as optimal for a cyclic dephasing channel.
+**Understanding target.** Connect covariance, unitary invariance of entropy, and concavity of coherent information. Explain how a finite Weyl average sends an input to the maximally mixed state, and why symmetry plus concavity can certify that input as optimal for a cyclic dephasing channel. Explain why shifting a diagonal input cyclically is allowed under a hard cutoff but may change its mean photon number.
 
 **Dependencies and story role.** Uses M02 and M07–M09. It supplies an exactly solvable comparison channel for the later phase-rounding argument.
 
 **Conceptual connection.** Group averaging can remove an input optimization when the objective respects the group action and is concave.
 
-**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §4.4 for channel maps and §13.5 for coherent information of a channel; [phase quantization](../science/02-phase-quantization.md), §4, equations (P18)–(P19), for the cyclic symmetry argument supplied here.
+**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §4.4 for channel maps and §13.5 for coherent information of a channel; [phase quantization](../science/02-phase-quantization.md), §4, equations (P18)–(P19), for cyclic symmetry. The [exact capacity example](../science/07-two-uses.md#many-uses-at-a-fixed-cutoff) performs the average after restricting to diagonal inputs.
 
 ### M12 — Entropy change under a product interaction
 
@@ -229,11 +229,13 @@ Identify why neither the entropy of a selected input nor a hard-cutoff calculati
 
 **Understanding target.** Combine the cyclic-channel symmetry with orthogonality of its phase-error Choi vectors to obtain the exact rounded value $`D_d(\mu)`$. Transfer that value through the uniform comparison to both the flat-input lower bound and the arbitrary-input cutoff upper bound. Interpret the flat-input Toeplitz entropy relation as a consequence within this broader result.
 
-**Dependencies and story role.** Uses M11 and M15–M17. It assembles the local comparison into the first complete capacity statement, still under a hard cutoff.
+For a phase drawn half the time from an atom at zero and half the time uniformly, explain why the cyclic channel is exact on the first $`N`$ levels. Account for both contributions to the identity weight $`q_0=(N+1)/(2N)`$. Relate the resulting capacity $`Q_N`$ to the histogram deficit. Explain why a pair of oscillators sharing one decoder faces a separate restriction when the receiver has no record of which oscillator dephased.
+
+**Dependencies and story role.** Uses M04, M08–M11 and M15–M17. This milestone assembles the local comparison into a capacity statement under a hard cutoff. The exactly solvable law isolates what that statement tells us about long blocks before the mean-energy argument begins.
 
 **Conceptual connection.** An exactly solvable finite channel can bound a general phase channel once the comparison preserves the right entropy uniformly over inputs.
 
-**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §§5.2, 11.1, and 13.5; [phase quantization](../science/02-phase-quantization.md), Theorem P1, equations (P18)–(P21); [capacity theorem](../science/03-capacity.md), equation (3.5).
+**Source pointers.** [Wilde](anchor.md#coherent-information-and-degradability), §§5.2, 11.1, and 13.5; [phase quantization](../science/02-phase-quantization.md), Theorem P1, equations (P18)–(P21). See the [one-, two- and many-use comparison](../science/07-two-uses.md), especially the eight-level example and its common decoder, and the [capacity theorem](../science/03-capacity.md), equation (3.5).
 
 ### M19 — Move a photon block without changing its coherent information
 
@@ -375,7 +377,7 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 
 **Central question.** Which part of the scientific conclusion is added by the uniform optimized bound?
 
-**Understanding target.** Separate the inherited coding reduction, product-Hamiltonian entangling rate, uniform-orbit spectral-entropy mechanism, density-law capacity results, and geometric bath construction from the input-uniform comparison and mean-energy evaluation. Explain why a prescribed-input entropy slope or a variational capacity formula does not already give the complete universal additive estimate.
+**Understanding target.** Separate the inherited coding reduction, product-Hamiltonian entangling rate, uniform-orbit spectral-entropy mechanism, density-law capacity results, and geometric bath construction from the input-uniform comparison and mean-energy evaluation. Explain why a prescribed-input entropy slope or a variational capacity formula does not already give the complete universal additive estimate. Identify which part of the [two-use comparison](../science/07-two-uses.md#two-uses-and-one-recovery) relies on the companion memory theorem and which part follows from cyclic dephasing capacity.
 
 **Dependencies and story role.** Uses M14, M17–M18, M21–M22, and M23–M27. It places the assembled result in its actual mathematical and physical lineage.
 
@@ -387,11 +389,13 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 
 **Central question.** What can the complete argument tell us about quantum communication through a specified phase environment at a specified photon budget?
 
-**Understanding target.** Integrate the channel and resource assumptions, the finite-resolution entropy deficit, the optimized converse, the simple near-optimal input spectrum, and the finite-bath/smoothing regimes. Explain why the theorem covers arbitrary Borel phase laws while remaining a statement about independent, known-law, pure-dephasing communication. Preserve the boundaries concerning bath reuse, photon loss, singular-law assistance, strong converses, finite-block errors, and encoder complexity.
+**Understanding target.** Integrate the channel and resource assumptions, the finite-resolution entropy deficit, the optimized converse, the simple near-optimal input spectrum, and the finite-bath/smoothing regimes. Explain why the theorem covers arbitrary Borel phase laws while remaining a statement about independent, known-law, pure-dephasing communication. Explain the limits of the mean-energy theorem for a reused bath, photon loss, assisted communication, strong converses, short blocks and encoder complexity.
 
 For the two-phase extension, explain why spreading the photon distribution into a density is valid even when it has no hard cutoff, and why maximizing the input entropy need not maximize coherent information. See the [exact crossover](../science/06-two-phase-crossover.md).
 
-**Dependencies and story role.** Integrates M14 and M21–M29. It closes the narrative with the full scientific claim, its meaning, and the assumptions under which its consequences follow.
+For the [mixed phase law](../science/07-two-uses.md#comparing-rates-and-resources), explain how the growing-cutoff comparison $`(\log_2 d_N)/(2Q_N)\to1/2`$ accounts for both channel uses. Distinguish a branch label used to evaluate a code from a flag available to the decoder. Connect the exact hard-cutoff capacity to the leading growth under a mean budget, identifying the extra argument needed to control high number states.
+
+**Dependencies and story role.** Integrates M14, M18 and M21–M29. It closes the narrative with the full scientific claim, its meaning, and the assumptions under which its consequences follow.
 
 **Conceptual connection.** The classical phase information resolved at the photon scale and the quantum information recoverable over many channel uses are linked by one optimized, bounded-error law.
 

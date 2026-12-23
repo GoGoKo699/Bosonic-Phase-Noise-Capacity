@@ -12,6 +12,8 @@ The central question is how the mean photon number controls quantum communicatio
 
 6. [Two nearby phases](06-two-phase-crossover.md) resolves the exact capacity offset when two equally likely rotations separate on the inverse-energy scale. It gives a whole-tail reduction and quantifies the gain from optimizing the photon weights.
 
+7. [One, two and many uses](07-two-uses.md) evaluates the hard-cutoff cyclic formula for fair dephasing and compares the rate to the sharp two-use dimension at fixed fidelity.
+
 The [related-work account](../references/related-work.md) records the closest primary comparisons. The [verification route](../verification/README.md) separates numerical convention checks from the general proof.
 
 ## The proof dependencies
