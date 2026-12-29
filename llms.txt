@@ -5,7 +5,7 @@ This repository studies ordinary quantum communication through independent uses 
 ## Reader routes
 
 - Start: README.md gives the question, main bound, consequences and reproduction route.
-- Complete scientific narrative: science/README.md, followed by science/01-model.md through science/07-two-uses.md.
+- Complete scientific narrative: science/README.md, followed by science/01-model.md through science/09-entropy-gap.md.
 - Learning entry: learning/README.md connects the worked example, selected source and milestone map.
 - Concrete physical and entropy example: learning/two-phase-example.md.
 - One educational anchor and its exact bridge: learning/anchor.md, using Wilde, Quantum Information Theory, 2nd edition (2017).
@@ -17,8 +17,10 @@ This repository studies ordinary quantum communication through independent uses 
 - Operational interpretation and limits: science/05-interpretation.md.
 - Sharp two-phase capacity offset and optimized photon weights: science/06-two-phase-crossover.md.
 - One, two and many uses: science/07-two-uses.md compares the two-use fixed-fidelity dimension from https://github.com/GoGoKo699/Bosonic-Phase-Memory to the exact cyclic capacity for a fair mixture of identity and full dephasing. Divide the two-use payload by two for a rate per use.
+- Energy needed to approach the unrestricted capacity and the order attained by one tapered Fock distribution: science/08-capacity-shortfall.md.
+- Relative-entropy loss as a weighted sum of squared shifts, including unbounded photon tails: science/09-entropy-gap.md.
 - Attribution and closest theorem comparisons: references/related-work.md and references/sources.bib.
-- Reproducible numerical evidence and its limits: verification/README.md.
+- Reproducible numerical evidence and its limits: verification/README.md. Run python3 verification/run_all.py for the full suite or python3 verification/check_shortfall.py for the density examples.
 
 ## Distinctions to preserve
 
@@ -29,4 +31,6 @@ This repository studies ordinary quantum communication through independent uses 
 - The coding theorem, cyclic channel optimum, product-Hamiltonian rate, information dimension and prior spectral-entropy mechanism are established ingredients.
 - Flat-input numerical coherent information is an achievable rate, not a numerical capacity optimization or proof.
 - A fixed finite bath eventually becomes resolved; fixed smooth phase noise ultimately saturates. Neither statement is an asymptotic robustness claim for an ideal fractal law.
+- The shortfall theorem assumes a density relative to uniform probability bounded above and away from zero. The optimal order is E^(-2) for nonconstant periodic H¹ densities and E^(-1) for piecewise Lipschitz densities with finitely many jumps, at least one nonzero.
+- Sine-squared probabilities describe a diagonal input to the coherent-information expression. No leading constant, exact optimizer or common code for unknown noise is asserted.
 - No strong converse, efficient code construction, loss tolerance, or singular-measure assistance equality is claimed.

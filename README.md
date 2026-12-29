@@ -22,6 +22,23 @@ D_m-C
 
 Here $`u_m`$ is the input uniform on the first $`m`$ photon-number levels. It gives an achievable rate within a universal additive constant of the optimum. The constants are conservative; this is a scaling and approximation theorem, not an exact capacity formula or a practical coding construction.
 
+## How much energy does a small shortfall require?
+
+Write $`du=d\theta/(2\pi)`$ for uniform probability. If the phase density $`f=d\mu/du`$ is bounded above and away from zero, the capacity approaches $`Q_\infty=\int f\log_2 f\,du`$. Its distance from this ceiling can be much smaller than the histogram error.
+
+| Phase law | Capacity shortfall $`Q_\infty-Q_\mu(E)`$ | Mean photons needed for shortfall at most $`\epsilon`$ |
+| --- | --- | --- |
+| Smooth, nonconstant | $`\Theta(E^{-2})`$ | $`\Theta(\epsilon^{-1/2})`$ |
+| Finitely many Lipschitz arcs with at least one jump | $`\Theta(E^{-1})`$ | $`\Theta(\epsilon^{-1})`$ |
+
+One input distribution achieves both orders. With $`L=\lfloor2E\rfloor+1`$, assign photon number $`n=0,\ldots,L-1`$ probability
+
+```math
+p_n=\frac{2}{L+1}\sin^2\!\left(\frac{(n+1)\pi}{L+1}\right).
+```
+
+When the probabilities taper at the two ends, their square roots change little under a small shift. The [entropy comparison](science/09-entropy-gap.md) shows how much each shift costs in qubits, weighted by the corresponding Fourier power of the noise. The [shortfall theorem](science/08-capacity-shortfall.md) bounds the cost from below for **every** allowed input, including those with rare high photon numbers. It also quantifies what flat and thermal inputs miss. The taper attains the optimal order across this whole density class. The exact optimizing distribution may depend on the law.
+
 ## What the result explains
 
 The entropy of the phase noise at resolution $`1/E`$ determines how much of the oscillator's logarithmic communication potential is lost. If the noise has information dimension $`d_I`$, then
@@ -67,9 +84,11 @@ Start with the [scientific route](science/README.md), or go directly to the rele
 | What changes for finite baths and added smooth noise? | [Bath and smoothing crossovers](science/04-bath-and-smoothing.md) |
 | What does the result establish, and what lies outside its scope? | [Physical and information-theoretic interpretation](science/05-interpretation.md) |
 | What is the sharp rate when two phases approach on the inverse-energy scale? | [Two-phase crossover](science/06-two-phase-crossover.md) |
+| How does a hard cutoff change the one-, two- and many-use comparison? | [Fair dephasing](science/07-two-uses.md) |
+| How quickly can a density reach its capacity ceiling? | [Capacity shortfall](science/08-capacity-shortfall.md) and [entropy comparison](science/09-entropy-gap.md) |
 | Which ingredients and nearby conclusions were already known? | [Related work](references/related-work.md) and [bibliography](references/sources.bib) |
 
-The two decisive steps are an input-uniform entropy comparison with a finite cyclic phase channel and a decomposition into photon-number shells that controls all mean-energy tails. The proof does not impose a hard cutoff on the allowed code.
+The two decisive steps for the histogram theorem are an input-uniform entropy comparison with a finite cyclic phase channel and a decomposition into photon-number shells that controls all mean-energy tails. The proof does not impose a hard cutoff on the allowed code.
 
 ## Learn the argument
 
@@ -83,7 +102,7 @@ From the repository root, install the documented [dependencies](verification/req
 python3 verification/run_all.py
 ```
 
-The [verification guide](verification/README.md) specifies the checks, expected outputs and numerical error accounting. The stored examples evaluate coherent information of flat number inputs. They support phase, energy and entropy conventions and illustrate the crossovers; the general capacity converse is proved analytically.
+The [verification guide](verification/README.md) specifies the checks, expected outputs and numerical error accounting. The [shortfall checks](verification/README.md#capacity-shortfall) compare two evaluations of the entropy loss and test the sine and flat distributions at equal mean energy. The stored bath examples evaluate coherent information of flat number inputs. They support phase, energy and entropy conventions and illustrate the crossovers; the general capacity converse is proved analytically.
 
 ![Achievable rates for flat number inputs under finite and infinite geometric spin baths, without broadening and with Gaussian phase broadening.](verification/flat-input-rates.svg)
 

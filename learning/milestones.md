@@ -335,7 +335,9 @@ Distinguish a universal additive guarantee from an optimal constant, an efficien
 
 **Understanding target.** Insert the general smoothing identity into the capacity theorem and explain the cancellation of the extra fine-bin entropy against the logarithmic number budget. Identify $`F=\min\{E,1/s\}`$ as the useful resolution, with rounding handled by bounded partition comparisons. Relate the resulting plateau to the known unrestricted-energy formula for the resulting smooth density.
 
-**Dependencies and story role.** Uses M13, M21, and M25. It converts the classical smoothing lemma into a general communication consequence.
+For a fixed density bounded above and away from zero, go one step further. Use the [three-level example](anchor.md#from-an-entropy-difference-to-a-shift) to explain why a shift acts on square roots of probabilities, including both endpoint costs. Trace how [two relative entropies](../science/09-entropy-gap.md#two-relative-entropies) give a sum over such shifts. In the [shortfall theorem](../science/08-capacity-shortfall.md) identify where the mean constraint forces a cost for every shift and where one choice of probabilities pays at most a constant times that cost.
+
+**Dependencies and story role.** Uses M08, M13–M14, M21 and M25. It converts the classical smoothing lemma into a general communication consequence.
 
 **Conceptual connection.** More photons can reveal more phase detail, but below the continuous-noise width that detail costs as much entropy as the increased information budget supplies.
 
@@ -367,7 +369,9 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 
 **Understanding target.** Interpret the plotted value $`\log_2d-S(T_d/d)`$ as flat-input coherent information at mean photon number $`(d-1)/2`$. Distinguish a rigorous infinite-product truncation estimate from floating-point diagnostics and saved-reference agreement. Explain why the finite curves neither optimize capacity nor establish an asymptotic exponent.
 
-**Dependencies and story role.** Uses M05, M08, M18, M21, and M27. It connects the proved mechanisms to the bounded numerical evidence without extending the evidence beyond its task.
+Compare the [density examples](../verification/README.md#capacity-shortfall) at the same mean energy. Explain what the agreement between a direct spectrum and an integrated square checks. Predict the result for photon levels zero and three when the only nonconstant harmonics have frequencies one and two.
+
+**Dependencies and story role.** Uses M05, M08, M18, M21 and M26–M27. It connects the proved mechanisms to the bounded numerical evidence without extending the evidence beyond its task.
 
 **Conceptual connection.** Numerical calculations check conventions and illustrate regimes; input-uniform and full-tail claims require the corresponding proofs.
 
@@ -378,6 +382,8 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 **Central question.** Which part of the scientific conclusion is added by the uniform optimized bound?
 
 **Understanding target.** Separate the inherited coding reduction, product-Hamiltonian entangling rate, uniform-orbit spectral-entropy mechanism, density-law capacity results, and geometric bath construction from the input-uniform comparison and mean-energy evaluation. Explain why a prescribed-input entropy slope or a variational capacity formula does not already give the complete universal additive estimate. Identify which part of the [two-use comparison](../science/07-two-uses.md#two-uses-and-one-recovery) relies on the companion memory theorem and which part follows from cyclic dephasing capacity.
+
+For the [density shortfall](../references/related-work.md#the-distance-to-the-density-ceiling), separate the known ceiling and finite-energy variational characterization from a two-sided estimate of their difference. Explain how familiar interferometric sine amplitudes enter this communication problem as probabilities after squaring.
 
 **Dependencies and story role.** Uses M14, M17–M18, M21–M22, and M23–M27. It places the assembled result in its actual mathematical and physical lineage.
 
@@ -394,6 +400,8 @@ with $`F=E`$ when there is no broadening. Explain how the relative sizes of $`E`
 For the two-phase extension, explain why spreading the photon distribution into a density is valid even when it has no hard cutoff, and why maximizing the input entropy need not maximize coherent information. See the [exact crossover](../science/06-two-phase-crossover.md).
 
 For the [mixed phase law](../science/07-two-uses.md#comparing-rates-and-resources), explain how the growing-cutoff comparison $`(\log_2 d_N)/(2Q_N)\to1/2`$ accounts for both channel uses. Distinguish a branch label used to evaluate a code from a flag available to the decoder. Connect the exact hard-cutoff capacity to the leading growth under a mean budget, identifying the extra argument needed to control high number states.
+
+For a [density bounded above and away from zero](../science/08-capacity-shortfall.md#smoothness-and-jumps), explain how a jump across a region of width $`h`$ can cost more than small changes everywhere. Give the energy required to approach the capacity ceiling within $`\epsilon`$ for each regularity class. Explain why continuity alone cannot supply a universal rate.
 
 **Dependencies and story role.** Integrates M14, M18 and M21–M29. It closes the narrative with the full scientific claim, its meaning, and the assumptions under which its consequences follow.
 
