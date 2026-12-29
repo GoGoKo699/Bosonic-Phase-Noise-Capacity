@@ -1,6 +1,6 @@
 # Related work and contribution boundaries
 
-This account compares the finite-energy result with the primary literature checked on 3 November 2026. Bibliographic keys refer to [sources.bib](sources.bib). The comparisons identify the assumptions and conclusions of the cited results; they do not assert exhaustive priority.
+The histogram comparison uses the literature checked on 3 November 2026. The section on the distance to the density ceiling adds comparisons checked on 29 December 2026. Bibliographic keys refer to [sources.bib](sources.bib). The comparisons identify the assumptions and conclusions of the cited results; they do not assert exhaustive priority.
 
 ## Result being compared
 
@@ -58,6 +58,14 @@ is an inherited coding-theorem application. The validity of this reduction for a
 ### Exact finite-energy variational characterization
 
 [Arqand and Smith](https://arxiv.org/abs/2610.13854), version 1, define their phase channel using a probability density in Definition 2.8 (`ArqandSmith2026`). Theorems 3.3 and 3.5 identify four finite-energy assisted and unassisted capacities with the same Fock-diagonal coherent-information optimization. Their constraint allows adaptive inputs with unconditional energy averaged across uses. Section 4 leaves the optimizing or near-optimal photon distributions as a further problem. This work therefore supplies the closest finite-energy characterization, not the histogram evaluation above. The present core theorem concerns ordinary unassisted quantum capacity; it does not claim a new assistance equality for singular measures.
+
+### The distance to the density ceiling
+
+For a bounded positive density with a positive lower bound, Lami and Wilde give the exact destination. Arqand and Smith identify the finite-energy optimization. The [shortfall theorem](../science/08-capacity-shortfall.md) bounds the difference of the two for each energy by a weighted Fourier sum, up to factors fixed by the density bounds. Uniform Fock distributions reach the same limit, but for a smooth nonconstant law their shortfall is of order $`1/E`$ while the optimum is of order $`1/E^2`$. The histogram theorem's constant accuracy alone cannot resolve this distinction.
+
+The sine profile is familiar from optical phase estimation. [Berry and Wiseman](https://arxiv.org/pdf/quant-ph/0009117), Eq. (10) (`BerryWiseman2000`), give sine amplitudes in a fixed-total-number interferometer. Here the squares are probabilities of a mixed single-mode input. The nearest-neighbor overlap controls every integer shift by telescoping. The communication result also needs a lower bound on every shift for all distributions at bounded mean, including those without a cutoff.
+
+Variational formulas for quantum relative entropy have a long history. [Brown, Fawzi and Fawzi](https://arxiv.org/pdf/2106.13692), Remark 3.12 (`BrownFawziFawzi2021`), discuss the connection with Kosaki's approach. The [entropy-gap proof](../science/09-entropy-gap.md) derives its integral identity directly in mixed eigenbases. The key estimate keeps the classical and quantum terms together, compares the two resulting squares with a Fourier calculation, and retains the frequencies that leave the photon support. This estimates a vanishing loss even for a nonuniform input.
 
 ### Critical separation for two phase atoms
 

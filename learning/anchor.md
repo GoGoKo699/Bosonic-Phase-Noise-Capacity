@@ -67,7 +67,7 @@ This rate is in qubits per use with vanishing error. It can lie below the exampl
 
 ## Notation and assumptions
 
-All logarithms in the project are base two. Classical entropy and relative entropy are in bits; the resulting quantum communication rate is in qubits per channel use.
+Rates are in qubits per channel use. Entropies use base two unless a calculation explicitly uses natural logarithms. Divide a result in nats by $`\ln 2`$ to obtain bits.
 
 | Object | Translation into this project |
 |---|---|
@@ -75,7 +75,7 @@ All logarithms in the project are base two. Classical entropy and relative entro
 | Input and outputs | The oscillator is the input and receiver system. When discussing the dilation here, $`F`$ labels the environment, so $`E`$ can consistently denote the photon budget. |
 | Channel and generator | The channel $`\mathcal N_\mu`$ and the photon-number operator $`N`$ are different objects. The latter generates phase rotations. |
 | Coherent information | The quantity for a fixed input is written $`I_c`$. In Wilde §13.5, the optimized channel quantity is denoted $`Q(\mathcal N)`$; the operational capacity can require regularization. Here $`Q_\mu(E)`$ always denotes the operational capacity with a mean-photon constraint. |
-| Uniform distributions | The same numerical vector can represent uniform probabilities on phase bins or on Fock levels. The surrounding system determines which meaning applies. The capacity lower bound uses a uniform Fock input. |
+| Uniform distributions | The same numerical vector can represent uniform probabilities on phase bins or on Fock levels. The surrounding system determines which meaning applies. The histogram lower bound uses a uniform Fock input. The density shortfall bound uses tapered probabilities. |
 | Photon resource | $`E`$ bounds a mean photon number. A cutoff dimension $`d`$ restricts support to $`d`$ number states and is a different constraint. The [short-block comparison](../science/07-two-uses.md) follows the memory theorem’s notation, with $`N`$ levels per mode and logical dimension $`d`$. |
 
 For a channel input with purification on a reference system R, the state and channel forms of coherent information agree:
@@ -242,3 +242,20 @@ D_m(\mu)-C
 The error is independent of the phase law and energy. The result evaluates the optimized, mean-energy-constrained quantum capacity to a fixed additive accuracy; it does not identify an exact optimizer or optimal error constant. Its physical content is that communication is governed by the entropy deficit of the noise at the angular resolution supplied by the photon budget.
 
 The [milestone map](milestones.md) connects these ingredients into the project's full story. The [capacity page](../science/03-capacity.md#information-dimension-and-capacity-growth) derives the growth law from information dimension, and the [bath and smoothing page](../science/04-bath-and-smoothing.md) explains the physical examples and their resolution regimes. The [related-work account](../references/related-work.md) and [research bibliography](../references/sources.bib) preserve the distinction between textbook foundations, imported primary theorems, and the project's comparison and converse arguments.
+
+## From an entropy difference to a shift
+
+Use sections 5.1–5.2 and 11.5 to keep track of two states. A diagonal input with probabilities $`p_n`$ emerges at the receiver as $`P=\mathrm{diag}(p)`$. The environment contains a pure-state ensemble with weights $`p_n`$. Purify that ensemble using an auxiliary number register with amplitudes $`q_n=\sqrt{p_n}`$. The auxiliary matrix $`R`$ shares the environment's nonzero eigenvalues and has diagonal $`p`$. The amplitudes are a tool for computing the entropy of the mixed input's environment.
+
+Use §11.8 to compute $`D(R\|P)`$. Because $`\log P`$ is diagonal on its support, $`\mathrm{Tr}(R\log P)=\mathrm{Tr}(P\log P)`$. The answer is $`H(p)-S(R)`$, exactly the coherent information. Compare it with the classical relative entropy from §10.5, here $`\int f\log_2 f\,du`$ for a density relative to uniform probability. Preparing an auxiliary pure state from each phase sends the pair of phase laws to $`R,P`$. The data-processing principle of §11.9 explains the sign of the loss. The [two-square calculation](../science/09-entropy-gap.md#keep-the-difference-inside-a-square) quantifies its size directly.
+
+Try $`f=1+\tfrac12\cos\theta`$. Its only nonconstant frequencies are $`\pm1`$, so the comparison reduces to the cost of shifting $`q`$ by one level. For three levels and one mean photon, compare the following two inputs.
+
+| Photon probabilities | Overlap with a one-level shift | Squared distance to that shift |
+| --- | --- | --- |
+| $`(1/3,1/3,1/3)`$ | $`2/3`$ | $`2/3`$ |
+| $`(1/4,1/2,1/4)`$ | $`1/\sqrt 2`$ | $`2-\sqrt 2`$ |
+
+Compute the overlap as $`q_0 q_1+q_1 q_2`$. The squared distance is two minus twice the overlap because both sequences have unit norm on all integers. Extend by zero at both ends. Wrapping the shift cyclically would incorrectly predict zero loss for the flat distribution.
+
+At three levels, these distances alone need not order the actual shortfalls because the comparison has constants. On a growing interval the two costs scale differently. The [sine recurrence](../science/08-capacity-shortfall.md#why-one-distribution-suffices) gives a squared distance of order $`1/L^2`$ while the two edges of the flat distribution cost $`2/L`$. Use the [mean-energy shift bound](../science/08-capacity-shortfall.md#why-a-rare-high-photon-number-cannot-evade-the-bound) to see why placing a small probability far away cannot improve the power of energy.

@@ -1,6 +1,6 @@
-# Reproduce the flat-input calculation
+# Reproduce the capacity checks
 
-This directory reproduces the six prescribed flat-number input curves used in the scientific account. It contains **30 numerical points**: five cutoffs, three bath sizes, and two Gaussian phase widths. It does not search for the capacity-maximizing photon distribution.
+The histogram calculation reproduces the six prescribed flat-number input curves used in the scientific account. It contains **30 numerical points**: five cutoffs, three bath sizes, and two Gaussian phase widths. It does not search for the capacity-maximizing photon distribution.
 
 For a flat number input on $`0,\ldots,d-1`$, the mean photon number is $`(d-1)/2`$ and the coherent information is
 
@@ -23,9 +23,9 @@ python -m pip install -r verification/requirements.txt
 python verification/run_all.py
 ```
 
-The default command recomputes all 30 points, verifies that the committed JSON and CSV agree, compares the recomputation against them, and checks two exact endpoints. It leaves both reference-data files unchanged. The observed package versions are recorded in [environment.json](environment.json).
+The default command recomputes all 30 points, verifies that the committed JSON and CSV agree, compares the recomputation against them, and checks two exact endpoints. It leaves both reference-data files unchanged. It also runs the [two-phase check](#two-phase-crossover) and [capacity shortfall check](#capacity-shortfall). The package versions for the original histogram run are recorded in [environment.json](environment.json).
 
-The [recorded execution](last-run.txt) passed all 30 reference comparisons and both exact endpoints. The largest rate/entropy difference from the saved reference was zero in that environment. Each endpoint rate error was about $`8.88\times10^{-16}`$ bits. The largest trace error was $`4.44\times10^{-16}`$, and the smallest computed eigenvalue was $`-1.28\times10^{-15}`$.
+The [original histogram run](last-run.txt) passed all 30 reference comparisons and both exact endpoints. The largest rate/entropy difference from the saved reference was zero in that environment. Each endpoint rate error was about $`8.88\times10^{-16}`$ bits. The largest trace error was $`4.44\times10^{-16}`$, and the smallest computed eigenvalue was $`-1.28\times10^{-15}`$.
 
 The fixed parameter set is:
 
@@ -50,7 +50,7 @@ This replaces both reference-data files after recomputing the suite and checking
 
 The rate and entropy comparison uses absolute tolerance **$`10^{-9}`$ bits**, with zero relative tolerance. The normalized rate field uses the same numerical tolerance. Analytic tail-bound values are compared separately with relative tolerance $`10^{-12}`$ and absolute tolerance $`10^{-20}`$.
 
-Every matrix evaluation also requires minimum computed eigenvalue at least $`-10^{-11}`$ and trace error at most $`10^{-10}`$. Eigenvalues at or below $`10^{-15}`$ do not contribute to the floating-point entropy sum. These are numerical diagnostics, not interval-certified error bounds. They are reported separately from the following mathematical truncation estimate.
+Every histogram matrix evaluation also requires minimum computed eigenvalue at least $`-10^{-11}`$ and trace error at most $`10^{-10}`$. Eigenvalues at or below $`10^{-15}`$ do not contribute to the floating-point entropy sum. These are numerical diagnostics, not interval-certified error bounds. They are reported separately from the following mathematical truncation estimate.
 
 For an infinite bath truncated after $`L`$ spins,
 
@@ -98,6 +98,8 @@ The plotting command reads the committed reference data and writes [flat-input-r
 |---|---|
 | [phase_noise.py](phase_noise.py) | Reusable characteristic-function, entropy, tail-bound, and suite functions |
 | [run_all.py](run_all.py) | Default comparison against committed data and exact endpoint checks |
+| [check_two_phase.py](check_two_phase.py) | Optimized and thermal nearby-phase offsets |
+| [check_shortfall.py](check_shortfall.py) | Entropy loss by two routes and the equal-energy comparison |
 | [reference-data.csv](reference-data.csv) | All 30 parameter/result rows |
 | [reference-data.json](reference-data.json) | The same rows with scope and diagnostic summaries |
 | [make_plot.py](make_plot.py) | Optional SVG renderer using the saved data |
@@ -110,3 +112,21 @@ The plotting command reads the committed reference data and writes [flat-input-r
 ## Two-phase crossover
 
 Run `python3 verification/check_two_phase.py` for the focused check, or use the full suite above. The program solves the mean constraint and the two trigonometric stationarity equations for the continuum input, using the exact geometric tail factors. It reports the optimized and thermal offsets in bits and evaluates the analytical residual bound with floating-point moments. Agreement of two quadrature orders checks numerical stability and is not interval arithmetic. The general optimality and tail estimates are proved in the [two-phase account](../science/06-two-phase-crossover.md).
+
+## Capacity shortfall
+
+Run `python3 verification/check_shortfall.py` from the repository root for this check alone. It uses NumPy and requires no saved data. The full suite runs the same calculation.
+
+First compare the [minimum of the two squares](../science/09-entropy-gap.md#keep-the-difference-inside-a-square) with the difference obtained by direct diagonalization, in nats. The phase law is $`1+0.4\cos\theta+0.17\sin(2\theta)`$, sampled at 1024 equally spaced angles. The second integral uses 64 Gauss–Legendre nodes. Three nonuniform inputs include holes in their photon support. Two produce noncommuting matrices. On levels zero and three the density lacks the required third harmonic, so the auxiliary state is diagonal and the entire capacity ceiling is lost. The maximum absolute discrepancy in the integral must be below $`10^{-11}`$ nats.
+
+Then compare a flat distribution and the sine-squared probabilities on $`2E+1`$ levels. The code checks normalization and mean energy to absolute tolerance $`10^{-11}`$. For $`1+\tfrac12\cos\theta`$ and $`1+\tfrac12\,\mathrm{sign}(\cos\theta)`$ the matrices use exact Fourier formulas evaluated in floating point. The smooth ceiling is evaluated on 4096 angles and the jump ceiling by averaging the two values of $`f\log_2 f`$. The code checks that the sine shortfall is positive and smaller for each tested pair.
+
+Expected shortfalls in qubits per use, with rounding in the last digit, are
+
+| Mean photons | Smooth, flat | Smooth, sine | Jump, flat | Jump, sine |
+| --- | --- | --- | --- | --- |
+| 16 | 0.002892993 | 0.000530763 | 0.013564150 | 0.009518037 |
+| 32 | 0.001468750 | 0.000143318 | 0.007696652 | 0.004901337 |
+| 64 | 0.000740068 | 0.000037277 | 0.004290988 | 0.002488110 |
+
+These comparisons test the formulas at fixed budgets. The [analytic proof](../science/08-capacity-shortfall.md) supplies the asymptotic orders and the bound against arbitrary photon distributions. No interval error certificate or numerical optimization enters the density checks.

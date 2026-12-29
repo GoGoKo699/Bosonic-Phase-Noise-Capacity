@@ -13,6 +13,7 @@ import platform
 import numpy as np
 import scipy
 
+from check_shortfall import check_shortfall
 from check_two_phase import check_two_phase
 from phase_noise import (
     EIGENVALUE_CUTOFF,
@@ -132,6 +133,7 @@ def main():
     print(f"Uniform cyclic endpoint rate error: {endpoints['uniform_cyclic_rate_error_bits']:.12g} bits")
     print("Histogram suite scope: flat-input achievable rates.")
     check_two_phase()
+    check_shortfall()
     print("The analytic tail bound excludes floating-point error; diagnostics are not interval certification.")
 
 
