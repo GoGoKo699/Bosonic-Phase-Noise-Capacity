@@ -22,6 +22,10 @@ D_m-C
 
 Here $`u_m`$ is the input uniform on the first $`m`$ photon-number levels. It gives an achievable rate within a universal additive constant of the optimum. The constants are conservative; this is a scaling and approximation theorem, not an exact capacity formula or a practical coding construction.
 
+## [One more branch in a Kerr revival](science/ternary-revivals.md)
+
+For a hidden phase with independent fair ternary digits 0 and 2, raising the branch count from 3ʳ to 3ʳ + 1 gains r/2 + O(1) distillable ebits per shot at mean photon number q⁴. The [joint analysis](science/ternary-revivals.md) connects this model with [Kerr-Revival-Entanglement](https://github.com/GoGoKo699/Kerr-Revival-Entanglement).
+
 ## How much energy does a small shortfall require?
 
 Write $`du=d\theta/(2\pi)`$ for uniform probability. If the phase density $`f=d\mu/du`$ is bounded above and away from zero, the capacity approaches $`Q_\infty=\int f\log_2 f\,du`$. Its distance from this ceiling can be much smaller than the histogram error.
