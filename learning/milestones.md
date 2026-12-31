@@ -408,3 +408,7 @@ For a [density bounded above and away from zero](../science/08-capacity-shortfal
 **Conceptual connection.** The classical phase information resolved at the photon scale and the quantum information recoverable over many channel uses are linked by one optimized, bounded-error law.
 
 **Source pointers.** [Wilde](anchor.md#operational-quantum-capacity), §§24.1 and 24.3–24.5 for the operational task and theorem structure; [main theorem](../science/03-capacity.md#main-theorem); [physical crossover](../science/04-bath-and-smoothing.md#5-capacity-crossover-with-finite-bath-size-and-broadening); [interpretation and scope](../science/05-interpretation.md).
+
+## Applying the final milestone to [one more branch in a kerr revival](../science/ternary-revivals.md)
+
+Use John Watrous, [*The Theory of Quantum Information*, chapter 5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf) (Cambridge, 2018) for entropy, relative entropy and the cost of compressing a distribution. Compare the unfolded phase entropy with the entropy after multiplication by q modulo one. Check why the ternary sum has no carries. Compare your calculation with the [finite check](../verification/check_ternary_revivals.py).
